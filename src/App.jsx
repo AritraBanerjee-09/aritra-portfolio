@@ -35,7 +35,8 @@ import {
   BookOpen,
   School,
   Send,
-  Loader2
+  Loader2,
+  Code2
 } from 'lucide-react';
 import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend, PointElement, LineElement, RadialLinearScale } from 'chart.js';
 import { Bar, Line } from 'react-chartjs-2';
@@ -192,8 +193,58 @@ export default function App() {
   const projectsData = [
     {
       id: 1,
+      title: 'Retail Sales & Target Performance Dashboard (Power BI)',
+      category: 'analytics',
+      categories: ['analytics'],
+      tech: ['Power BI', 'DAX', 'Data Modeling', 'Retail Analytics'],
+      image: '/assets/project_retail_bi.webp',
+      summary: 'Multi-page interactive Power BI solution analyzing 102.90K retail sales across 70 orders, tracking 877K target variances (-774.24K, 11.73% achieved), and uncovering SKU-level revenue drivers.',
+      highlights: [
+        'Page 1 (Sales Overview): Consolidated 102.90K Total Sales, 70 Orders, 1.47K AOV, and 923 Units Sold across Online (39.04K), Phone (32.77K), and Store (31.08K), identifying February and August peaks.',
+        'Page 2 (Sales & Target Performance): Tracked actuals vs. 877K target (-774.24K variance) with a Month × Region Performance Matrix isolating South as top region and West as lowest.',
+        'Page 3 (Product Performance & Data Hygiene): Analyzed 19 distinct products (₹111.48 avg unit price), top categories (Office Supplies: 33.27K, Technology: 31.01K), and flagged 24.17K unmapped (Blank) records.',
+        'Built custom DAX measures (Total_Sales, Total_Sales_Target, Sales_vs_Target, Target_Achievement_%, Average_Order_Value, Average_Sales_per_Unit) with dynamic cross-filtering.'
+      ],
+      github: 'https://github.com/AritraBanerjee-09/Retail_Sales_Dashboard/tree/main',
+      icon: <BarChart3 className="w-5 h-5 text-cyan-400" />
+    },
+    {
+      id: 2,
+      title: 'Enterprise IT Support Agentic RAG Copilot',
+      category: 'ai',
+      categories: ['ai', 'software'],
+      tech: ['LangGraph', 'FastAPI', 'Pinecone', 'Groq', 'Tavily', 'Docker', 'HTML/CSS/JS'],
+      image: '/assets/project_agentic_rag.jpg',
+      summary: 'End-to-end Forward Deployed Engineer (FDE) product converting an Agentic RAG workflow into a deployable IT copilot with stateful routing, evidence grading, Tavily fallback, and query rewriting.',
+      highlights: [
+        'Stateful LangGraph Workflow: Routes queries, retrieves from Pinecone KB (HuggingFace all-MiniLM-L6-v2), grades private/web evidence (GOOD/WEAK), falls back to Tavily search, and rewrites weak queries.',
+        'Full-Stack API & Web UI: Built FastAPI REST endpoints (/api/chat, /api/ingest, /api/health) paired with an HTML/CSS/JavaScript employee interface displaying live decision traces.',
+        'Admin Ingestion & Audit: Protected X-Admin-Key endpoint for .pdf/.txt/.md/.docx recursive chunking into Pinecone, SQLite decision-path audit logging, and Docker packaging.'
+      ],
+      github: 'https://github.com/AritraBanerjee-09/Enterprise-IT-Support-Agentic-RAG-Copilot-main',
+      icon: <BrainCircuit className="w-5 h-5 text-purple-400" />
+    },
+    {
+      id: 3,
+      title: 'Chubb Sentinel — AI Customer Churn & Retention Platform',
+      category: 'ai',
+      categories: ['ai', 'software', 'analytics'],
+      tech: ['Python', 'XGBoost', 'SHAP (XAI)', 'Gemini API', 'Streamlit', 'Tesseract OCR'],
+      image: '/assets/project_chubb_sentinel.jpg',
+      summary: 'Full-stack ML and GenAI retention platform predicting auto insurance customer churn, explaining risk drivers via SHAP, and prescribing personalized retention action plans.',
+      highlights: [
+        'Offline ML Pipeline: Engineered geospatial, household, and financial features (data_prep.py), handled class imbalance with SMOTE, and trained an XGBoost churn classifier (model_trainer.py).',
+        'Explainable AI (SHAP) + GenAI: Combined global portfolio insights and per-customer SHAP waterfall plots with a rule-based XAI engine and Google Gemini API for tailored retention emails.',
+        'Multi-Page Streamlit App: Built Portfolio Geospatial Dashboard, Triage List, 360° Customer Deep Dive, Live Simulator, Life Event Monitor, AI Quote Analyzer (Tesseract OCR), and ROI Calculator.'
+      ],
+      github: 'https://github.com/AritraBanerjee-09/AI-Driven-Customer-Churn-Retention-Platform',
+      icon: <TrendingUp className="w-5 h-5 text-emerald-400" />
+    },
+    {
+      id: 4,
       title: 'Sales & Nutrition Analytics Dashboard',
       category: 'analytics',
+      categories: ['analytics'],
       tech: ['Power BI', 'SQL', 'Power Query', 'DAX'],
       image: '/assets/project_sales.jpg',
       summary: 'Interactive Power BI dashboard analyzing 200+ beverage products across 13+ nutritional attributes to discover key trends.',
@@ -206,9 +257,10 @@ export default function App() {
       icon: <BarChart3 className="w-5 h-5 text-cyan-400" />
     },
     {
-      id: 2,
+      id: 5,
       title: 'AI Travel Planning System',
       category: 'ai',
+      categories: ['ai', 'software'],
       tech: ['Python', 'AI/LLM', 'LangChain', 'FastAPI'],
       image: '/assets/project_travel.jpg',
       summary: 'Intelligent multi-agent travel planner creating personalized itineraries based on user constraints and preferences.',
@@ -221,9 +273,10 @@ export default function App() {
       icon: <BrainCircuit className="w-5 h-5 text-purple-400" />
     },
     {
-      id: 3,
+      id: 6,
       title: 'Customer Churn Prediction',
       category: 'ai',
+      categories: ['ai'],
       tech: ['Python', 'Scikit-learn', 'Pandas', 'EDA'],
       image: '/assets/project_churn.jpg',
       summary: 'End-to-end Machine Learning pipeline predicting customer churn risks to assist business retention strategies.',
@@ -236,9 +289,10 @@ export default function App() {
       icon: <TrendingUp className="w-5 h-5 text-emerald-400" />
     },
     {
-      id: 4,
+      id: 7,
       title: 'Vendor Performance Analysis (PowerBI)',
       category: 'analytics',
+      categories: ['analytics'],
       tech: ['Power BI', 'DAX', 'Data Modeling', 'Supply Chain Analytics'],
       image: '/assets/project_vendor.jpg',
       summary: 'BI dashboard evaluating vendor delivery timelines, defect rates, and cost efficiencies for enterprise purchasing.',
@@ -251,9 +305,10 @@ export default function App() {
       icon: <Layers className="w-5 h-5 text-blue-400" />
     },
     {
-      id: 5,
+      id: 8,
       title: 'Credit Card Fraud Detection',
       category: 'ai',
+      categories: ['ai'],
       tech: ['Python', 'Scikit-learn', 'Random Forest', 'NumPy'],
       image: '/assets/project_fraud.jpg',
       summary: 'ML classification pipeline detecting fraudulent financial transactions on highly imbalanced financial datasets.',
@@ -266,9 +321,10 @@ export default function App() {
       icon: <Zap className="w-5 h-5 text-yellow-400" />
     },
     {
-      id: 6,
+      id: 9,
       title: 'Personal Agentic AI Chatbot',
       category: 'ai',
+      categories: ['ai', 'software'],
       tech: ['Python', 'LangGraph', 'LangChain', 'FastAPI', 'Streamlit'],
       image: '/assets/project_chatbot.jpg',
       summary: 'Multi-agent AI assistant integrating RAG, conversational memory, and live web search for context-aware responses.',
@@ -284,18 +340,18 @@ export default function App() {
 
   const filteredProjects = activeTab === 'all' 
     ? projectsData 
-    : projectsData.filter(p => p.category === activeTab);
+    : projectsData.filter(p => (p.categories ? p.categories.includes(activeTab) : p.category === activeTab));
 
   // Skill sets
   const skillsList = [
-    { name: 'Python (Pandas, NumPy, EDA)', category: 'analytics', level: 92, icon: <Terminal className="w-4 h-4 text-yellow-400" /> },
+    { name: 'Python (Pandas, NumPy, EDA, Automation)', category: 'python', level: 92, icon: <Terminal className="w-4 h-4 text-yellow-400" /> },
     { name: 'SQL (MySQL, CTEs, Window Functions)', category: 'analytics', level: 90, icon: <Database className="w-4 h-4 text-cyan-400" /> },
-    { name: 'Power BI & DAX Modeling', category: 'bi', level: 94, icon: <BarChart3 className="w-4 h-4 text-amber-400" /> },
-    { name: 'Power Query & ETL Pipelines', category: 'analytics', level: 88, icon: <Layers className="w-4 h-4 text-blue-400" /> },
-    { name: 'Advanced Excel (Pivot, XLOOKUP)', category: 'bi', level: 90, icon: <FileSpreadsheet className="w-4 h-4 text-emerald-400" /> },
-    { name: 'Machine Learning (Scikit-learn)', category: 'ml', level: 85, icon: <BrainCircuit className="w-4 h-4 text-purple-400" /> },
-    { name: 'SAP ABAP & SAP MM Modules', category: 'enterprise', level: 86, icon: <Cpu className="w-4 h-4 text-rose-400" /> },
-    { name: 'Data Storytelling & KPI Reporting', category: 'bi', level: 92, icon: <PieChart className="w-4 h-4 text-cyan-300" /> }
+    { name: 'Power BI, DAX & Data Modeling', category: 'analytics', level: 94, icon: <BarChart3 className="w-4 h-4 text-amber-400" /> },
+    { name: 'Power Query, ETL & Advanced Excel', category: 'analytics', level: 90, icon: <FileSpreadsheet className="w-4 h-4 text-emerald-400" /> },
+    { name: 'Agentic AI & RAG (LangGraph, LangChain, Pinecone)', category: 'ai', level: 88, icon: <Cpu className="w-4 h-4 text-rose-400" /> },
+    { name: 'Machine Learning & XAI (Scikit-learn, XGBoost, SHAP)', category: 'ai', level: 87, icon: <BrainCircuit className="w-4 h-4 text-purple-400" /> },
+    { name: 'Backend & Full-Stack Dev (FastAPI, Streamlit, REST APIs)', category: 'python', level: 86, icon: <Code2 className="w-4 h-4 text-cyan-300" /> },
+    { name: 'Software Engineering (Docker, Git, SQLite, HTML/CSS/JS)', category: 'python', level: 85, icon: <Layers className="w-4 h-4 text-blue-400" /> }
   ];
 
   const filteredSkills = activeSkillCategory === 'all'
@@ -305,10 +361,10 @@ export default function App() {
   // Certificates list with links
   const certificatesData = [
     {
-      title: 'SAP ABAP Internship Certificate',
+      title: 'Data Analyst Internship Certificate',
       issuer: 'Exide Industries Ltd.',
       link: 'https://drive.google.com/file/d/1Z6vkSAFzl6adYguggvwBxspbrx6CcDjy/view?usp=drive_link',
-      date: 'Professional Internship',
+      date: 'Corporate Internship',
       badge: 'Verified Industry'
     },
     {
@@ -373,19 +429,22 @@ export default function App() {
         }
       ]
     },
-    abap: {
-      labels: ['Bulk Purchase Upload', 'Inventory Audit', 'Financial Ledger Batch', 'Vendor Reconciliation'],
+    retail: {
+      labels: ['Online Channel', 'Phone Channel', 'Store Channel', 'Office Supplies', 'Technology', 'Unmapped (Blank)'],
       datasets: [
         {
-          label: 'Before Optimization (Mins)',
-          data: [25, 30, 20, 28],
-          backgroundColor: 'rgba(244, 63, 94, 0.6)',
-          borderRadius: 6
-        },
-        {
-          label: 'After SAP ABAP Automation (Mins)',
-          data: [4.5, 5, 3.8, 4.2],
-          backgroundColor: 'rgba(34, 211, 238, 0.8)',
+          label: 'Retail Sales Revenue (₹ / $ Thousands)',
+          data: [39.04, 32.77, 31.08, 33.27, 31.01, 24.17],
+          backgroundColor: [
+            'rgba(6, 182, 212, 0.75)',
+            'rgba(59, 130, 246, 0.75)',
+            'rgba(99, 102, 241, 0.75)',
+            'rgba(16, 185, 129, 0.75)',
+            'rgba(168, 85, 247, 0.75)',
+            'rgba(244, 63, 94, 0.7)'
+          ],
+          borderColor: '#22d3ee',
+          borderWidth: 1,
           borderRadius: 6
         }
       ]
@@ -412,7 +471,7 @@ export default function App() {
               <span className="font-bold text-lg tracking-tight text-white group-hover:text-cyan-400 transition-colors">
                 Aritra Banerjee
               </span>
-              <span className="block text-xs text-slate-400 font-mono">Data & BI Specialist</span>
+              <span className="block text-xs text-slate-400 font-mono">Data • Python • AI • Software</span>
             </div>
           </a>
 
@@ -505,13 +564,13 @@ export default function App() {
                 <span>Open for Entry-Level & Fresher Opportunities</span>
               </div>
 
-              <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-white leading-tight">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
                 Aspiring <br />
-                <span className="text-gradient">Data Analyst & BI Specialist</span>
+                <span className="text-gradient">Data Analyst, Python Dev, AI Engineer &amp; Software Dev</span>
               </h1>
 
               <p className="text-slate-300 text-base md:text-lg max-w-2xl leading-relaxed">
-                I am a passionate <strong className="text-white">Fresher</strong> actively looking for full-time opportunities in <strong className="text-cyan-300">Data Analytics, Business Intelligence, Machine Learning</strong>, and <strong className="text-cyan-300">SAP ABAP Development</strong>. Proficient in Python, SQL, Power BI, DAX, Scikit-learn, and enterprise process automation.
+                I am a passionate <strong className="text-white">Fresher</strong> actively seeking full-time opportunities as a <strong className="text-cyan-300">Data Analyst, Python Developer, AI Engineer</strong>, and <strong className="text-cyan-300">Software Developer</strong>. Proficient in Python, SQL, Power BI, DAX, LangGraph, FastAPI, Scikit-learn/XGBoost, and full-stack AI engineering.
               </p>
 
               {/* Quick Action CTAs */}
@@ -528,26 +587,6 @@ export default function App() {
                 >
                   <Eye className="w-4 h-4 text-cyan-400" /> Resume PDF
                 </button>
-              </div>
-
-              {/* Impact Metrics Grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6">
-                <div className="stat-box">
-                  <div className="number">500+</div>
-                  <div className="label">Records / Upload</div>
-                </div>
-                <div className="stat-box">
-                  <div className="number">~60%</div>
-                  <div className="label">Report Speedup</div>
-                </div>
-                <div className="stat-box">
-                  <div className="number">87%</div>
-                  <div className="label">ML Fraud Precision</div>
-                </div>
-                <div className="stat-box">
-                  <div className="number">200+</div>
-                  <div className="label">Products Analyzed</div>
-                </div>
               </div>
             </div>
 
@@ -588,10 +627,9 @@ export default function App() {
             <div className="flex flex-wrap gap-2 mt-4 md:mt-0">
               {[
                 { id: 'all', label: 'All Skills' },
-                { id: 'analytics', label: 'Data & SQL' },
-                { id: 'bi', label: 'BI & Excel' },
-                { id: 'ml', label: 'Machine Learning' },
-                { id: 'enterprise', label: 'SAP & Enterprise' }
+                { id: 'analytics', label: 'Data & BI' },
+                { id: 'python', label: 'Python & Software Dev' },
+                { id: 'ai', label: 'AI & ML Engineering' }
               ].map(cat => (
                 <button
                   key={cat.id}
@@ -713,20 +751,23 @@ export default function App() {
                   {/* Internship Banner Image */}
                   <div className="relative h-48 w-full overflow-hidden bg-slate-900 border-b border-slate-800">
                     <img 
-                      src="/assets/sap_abap_internship.jpg" 
-                      alt="SAP ABAP Internship Exide Industries" 
+                      src="/assets/exide_data_analyst.webp" 
+                      alt="Data Analyst Internship at Exide Industries Ltd." 
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
                     <div className="absolute bottom-4 left-6">
                       <span className="badge badge-purple mb-1">Corporate Internship</span>
-                      <h3 className="text-xl md:text-2xl font-bold text-white">Software Development Intern (SAP ABAP)</h3>
+                      <h3 className="text-xl md:text-2xl font-bold text-white">Data Analyst Intern</h3>
                       <div className="text-cyan-400 font-semibold text-sm">Exide Industries Ltd., Kolkata</div>
                     </div>
                   </div>
 
                   <div className="p-6 md:p-8 pt-2 space-y-4">
-                    <div className="flex justify-end">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-xs font-mono text-slate-400">
+                        Project Focus: Acme Co. 2014–2018 USA Sales EDA &amp; Power BI Blueprint
+                      </span>
                       <a 
                         href="https://drive.google.com/file/d/1Z6vkSAFzl6adYguggvwBxspbrx6CcDjy/view?usp=drive_link" 
                         target="_blank" 
@@ -740,21 +781,21 @@ export default function App() {
                     <ul className="space-y-3 text-sm text-slate-300">
                       <li className="flex items-start gap-2.5">
                         <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0 mt-1" />
-                        <span>Engineered and automated <strong>6+ SAP ABAP applications</strong> to streamline procurement workflows, significantly reducing manual operational overhead across purchasing and inventory.</span>
+                        <span><strong className="text-white">Why (Problem &amp; Objective):</strong> Analyzed 2014–2018 USA sales data (Acme Co.) to pinpoint key revenue and profit drivers across products, channels, and regions, align performance against budgets, and mitigate pricing, margin, and concentration risks.</span>
                       </li>
                       <li className="flex items-start gap-2.5">
                         <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0 mt-1" />
-                        <span>Designed & optimized bulk data processing modules, <strong>reducing report generation time by ~60%</strong> and handling <strong>500+ records per upload</strong> for finance teams.</span>
+                        <span><strong className="text-white">How (EDA &amp; Analytical Workflow):</strong> Executed end-to-end data profiling &amp; cleaning (schema validation, missing budget handling, type correction), univariate/bivariate distribution checks, monthly/yearly seasonality analysis, extreme-value outlier detection, and customer segmentation by revenue vs. profit margin.</span>
                       </li>
                       <li className="flex items-start gap-2.5">
                         <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0 mt-1" />
-                        <span>Translated business requirements into scalable SAP solutions, reducing bulk transaction processing times from <strong>20–30 minutes to under 5 minutes</strong>.</span>
+                        <span><strong className="text-white">What I Built (Deliverables &amp; BI Impact):</strong> Delivered a structured Python EDA notebook &amp; KPI insight framework uncovering top-performing segments and seasonal surges/dips to directly guide Power BI dashboard architecture, pricing optimization, and market-expansion strategy.</span>
                       </li>
                     </ul>
 
                     {/* Tech Tags */}
                     <div className="pt-2 flex flex-wrap gap-2">
-                      {['SAP ABAP', 'SAP MM', 'ALV Grid', 'BAPIs', 'Module Pool Programming', 'SE38', 'SE11', 'SE37'].map((tag, i) => (
+                      {['Python', 'Pandas', 'NumPy', 'Exploratory Data Analysis', 'Data Profiling & Cleaning', 'Outlier Detection', 'Customer Segmentation', 'Power BI Design'].map((tag, i) => (
                         <span key={i} className="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 font-mono text-xs border border-slate-700">
                           {tag}
                         </span>
@@ -775,11 +816,12 @@ export default function App() {
               <h2 className="text-3xl md:text-4xl font-bold text-white">Featured Projects</h2>
             </div>
             {/* Category Filter */}
-            <div className="flex gap-2 mt-4 md:mt-0">
+            <div className="flex flex-wrap gap-2 mt-4 md:mt-0">
               {[
                 { id: 'all', label: 'All Projects' },
                 { id: 'analytics', label: 'Data & BI' },
-                { id: 'ai', label: 'ML & AI Systems' }
+                { id: 'ai', label: 'AI & ML Systems' },
+                { id: 'software', label: 'Python & Software Dev' }
               ].map(tab => (
                 <button
                   key={tab.id}
@@ -877,20 +919,20 @@ export default function App() {
                   Nutrition Analytics
                 </button>
                 <button
+                  onClick={() => setChartType('retail')}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all ${
+                    chartType === 'retail' ? 'bg-cyan-500 text-black' : 'bg-slate-800 text-slate-400 hover:text-white'
+                  }`}
+                >
+                  Retail Sales &amp; Channels
+                </button>
+                <button
                   onClick={() => setChartType('fraud')}
                   className={`px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all ${
                     chartType === 'fraud' ? 'bg-cyan-500 text-black' : 'bg-slate-800 text-slate-400 hover:text-white'
                   }`}
                 >
                   Fraud ML Model Benchmark
-                </button>
-                <button
-                  onClick={() => setChartType('abap')}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all ${
-                    chartType === 'abap' ? 'bg-cyan-500 text-black' : 'bg-slate-800 text-slate-400 hover:text-white'
-                  }`}
-                >
-                  SAP ABAP Speedup
                 </button>
               </div>
             </div>
@@ -931,9 +973,9 @@ export default function App() {
                 />
               )}
 
-              {chartType === 'abap' && (
+              {chartType === 'retail' && (
                 <Bar 
-                  data={chartConfigs.abap} 
+                  data={chartConfigs.retail} 
                   options={{
                     responsive: true,
                     maintainAspectRatio: false,
@@ -999,7 +1041,7 @@ export default function App() {
                 <div className="text-cyan-400 font-mono text-xs uppercase tracking-widest mb-2">Get In Touch</div>
                 <h2 className="text-3xl md:text-4xl font-bold text-white">Let's Connect</h2>
                 <p className="text-slate-400 text-sm mt-2 leading-relaxed">
-                  I am a motivated fresher actively looking for full-time entry-level opportunities and graduate roles in Data Analytics, Business Intelligence, Machine Learning, and SAP ABAP development.
+                  I am a motivated fresher actively looking for full-time entry-level opportunities and graduate roles in Data Analytics, Python Development, AI Engineering, and Software Development.
                 </p>
               </div>
 
@@ -1073,6 +1115,26 @@ export default function App() {
                   </div>
                   <a 
                     href="https://github.com/AritraBanerjee-09" 
+                    target="_blank" 
+                    rel="noreferrer" 
+                    className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-400"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                </div>
+
+                <div className="glass-card p-4 flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                      <Code2 className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <div className="text-xs text-slate-400">LeetCode Profile</div>
+                      <div className="font-mono text-sm text-slate-200 font-semibold">leetcode.com/u/baritra</div>
+                    </div>
+                  </div>
+                  <a 
+                    href="https://leetcode.com/u/baritra/" 
                     target="_blank" 
                     rel="noreferrer" 
                     className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-400"
@@ -1193,6 +1255,9 @@ export default function App() {
             <a href="https://github.com/AritraBanerjee-09" target="_blank" rel="noreferrer" className="text-slate-400 hover:text-cyan-400" title="GitHub">
               <Github className="w-5 h-5" />
             </a>
+            <a href="https://leetcode.com/u/baritra/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-300 hover:bg-amber-500/20 text-xs font-mono font-semibold transition-colors" title="LeetCode">
+              <Code2 className="w-4 h-4" /> LeetCode
+            </a>
             <a href="mailto:aritrab16118@gmail.com" className="text-slate-400 hover:text-cyan-400" title="Email">
               <Mail className="w-5 h-5" />
             </a>
@@ -1274,15 +1339,28 @@ export default function App() {
 
             <div className="border-b border-slate-800 pb-4">
               <h2 className="text-2xl font-bold text-white">Curriculum Vitae — Aritra Banerjee</h2>
-              <p className="text-xs text-cyan-400 font-mono mt-1">Aspiring Data Analyst | BI & ML Practitioner (Fresher)</p>
+              <p className="text-xs text-cyan-400 font-mono mt-1">Aspiring Data Analyst | Python Dev | AI Engineer | Software Dev (Fresher)</p>
             </div>
 
             <div className="space-y-6 text-sm">
               <div>
                 <h3 className="text-xs font-mono uppercase text-cyan-400 tracking-wider mb-2">Professional Summary</h3>
                 <p className="text-slate-300 leading-relaxed text-xs md:text-sm">
-                  Aspiring Data Analyst and passionate Fresher with hands-on experience in Data Analytics, Business Intelligence, Machine Learning, and enterprise process automation through academic and industry projects. Proficient in Python, SQL, Power BI, Excel, and Scikit-learn.
+                  Aspiring Data Analyst, Python Developer, AI Engineer, and Software Developer with hands-on experience in Exploratory Data Analysis, Power BI dashboards, Agentic RAG systems (LangGraph, FastAPI, Pinecone), Explainable ML (XGBoost, SHAP, Gemini API), and full-stack Python applications.
                 </p>
+              </div>
+
+              <div>
+                <h3 className="text-xs font-mono uppercase text-cyan-400 tracking-wider mb-2">Internship Experience</h3>
+                <div className="bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+                  <div className="flex justify-between items-start mb-1">
+                    <h4 className="font-bold text-white">Data Analyst Intern — Exide Industries Ltd., Kolkata</h4>
+                    <span className="text-xs font-mono text-cyan-400">Corporate Internship</span>
+                  </div>
+                  <p className="text-xs text-slate-300">
+                    Conducted end-to-end EDA on 2014–2018 USA sales data (data profiling, missing-budget handling, univariate/bivariate analysis, seasonality, outlier detection, and customer segmentation) to guide Power BI executive reporting and pricing/expansion strategy.
+                  </p>
+                </div>
               </div>
 
               <div>
@@ -1325,16 +1403,16 @@ export default function App() {
                 <h3 className="text-xs font-mono uppercase text-cyan-400 tracking-wider mb-2">Technical Skills</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
                   <div className="bg-slate-900/60 p-2.5 rounded-lg border border-slate-800">
-                    <strong className="text-slate-200">Programming:</strong> Python, SQL (MySQL), Joins, CTEs, Window Functions
+                    <strong className="text-slate-200">Programming &amp; Backend:</strong> Python, SQL (MySQL, CTEs, Window Functions), FastAPI, Streamlit, Docker, HTML/CSS/JS
                   </div>
                   <div className="bg-slate-900/60 p-2.5 rounded-lg border border-slate-800">
-                    <strong className="text-slate-200">Data Analytics:</strong> Pandas, NumPy, Data Cleaning, Data Wrangling, ETL, EDA
+                    <strong className="text-slate-200">Data Analytics &amp; BI:</strong> Pandas, NumPy, EDA, Outlier Detection, Power BI, DAX, Power Query, Excel
                   </div>
                   <div className="bg-slate-900/60 p-2.5 rounded-lg border border-slate-800">
-                    <strong className="text-slate-200">Business Intelligence:</strong> Power BI, DAX, Power Query, Data Modeling, KPI Dashboards
+                    <strong className="text-slate-200">AI Engineering &amp; RAG:</strong> LangGraph, LangChain, Pinecone, Groq, Tavily, Gemini API, Tesseract OCR
                   </div>
                   <div className="bg-slate-900/60 p-2.5 rounded-lg border border-slate-800">
-                    <strong className="text-slate-200">Machine Learning:</strong> Scikit-Learn, Logistic Regression, Random Forest, Predictive Modeling
+                    <strong className="text-slate-200">Machine Learning &amp; XAI:</strong> Scikit-Learn, XGBoost, SHAP, SMOTE, Random Forest, Predictive Modeling
                   </div>
                 </div>
               </div>
