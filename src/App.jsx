@@ -22,7 +22,6 @@ import {
   PieChart, 
   LineChart, 
   Sliders, 
-  Eye, 
   X, 
   Menu, 
   Globe, 
@@ -54,7 +53,7 @@ export default function App() {
   
   // Modal States
   const [selectedProject, setSelectedProject] = useState(null);
-  const [showResumeModal, setShowResumeModal] = useState(false);
+  const RESUME_URL = 'https://drive.google.com/file/d/1q8BS3dRG2hFtmevus6xZp6BbEBpm180s/view?usp=sharing';
   
   // Contact Form State
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
@@ -506,12 +505,14 @@ export default function App() {
             >
               <Github className="w-4 h-4" />
             </a>
-            <button 
-              onClick={() => setShowResumeModal(true)}
+            <a 
+              href={RESUME_URL}
+              target="_blank"
+              rel="noreferrer"
               className="btn-primary py-2 px-4 text-xs font-semibold"
             >
-              <Download className="w-3.5 h-3.5" /> View Resume
-            </button>
+              <Download className="w-3.5 h-3.5" /> Download Resume
+            </a>
           </div>
 
           {/* Mobile Menu Toggle */}
@@ -542,12 +543,15 @@ export default function App() {
               >
                 <Linkedin className="w-3.5 h-3.5" /> LinkedIn
               </a>
-              <button 
-                onClick={() => { setShowResumeModal(true); setMobileMenuOpen(false); }}
+              <a 
+                href={RESUME_URL}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => setMobileMenuOpen(false)}
                 className="flex-1 btn-primary py-2 text-xs justify-center"
               >
-                Resume
-              </button>
+                <Download className="w-3.5 h-3.5" /> Resume
+              </a>
             </div>
           </div>
         )}
@@ -581,12 +585,14 @@ export default function App() {
                 <a href="https://www.linkedin.com/in/aritra-banerjee-/" target="_blank" rel="noreferrer" className="btn-secondary">
                   <Linkedin className="w-4 h-4 text-cyan-400" /> LinkedIn Profile
                 </a>
-                <button 
-                  onClick={() => setShowResumeModal(true)}
+                <a 
+                  href={RESUME_URL}
+                  target="_blank"
+                  rel="noreferrer"
                   className="px-4 py-3 rounded-xl border border-slate-700 bg-slate-800/50 hover:bg-slate-700/50 text-slate-300 hover:text-white transition-all flex items-center gap-2 text-sm font-semibold"
                 >
-                  <Eye className="w-4 h-4 text-cyan-400" /> Resume PDF
-                </button>
+                  <Download className="w-4 h-4 text-cyan-400" /> Download Resume
+                </a>
               </div>
             </div>
 
@@ -1321,107 +1327,6 @@ export default function App() {
               >
                 Open GitHub Repository <ExternalLink className="w-3.5 h-3.5" />
               </a>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* RESUME VIEWER MODAL */}
-      {showResumeModal && (
-        <div className="modal-overlay" onClick={() => setShowResumeModal(false)}>
-          <div className="glass-card max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 md:p-8 space-y-6 relative" onClick={e => e.stopPropagation()}>
-            <button 
-              onClick={() => setShowResumeModal(false)}
-              className="absolute top-4 right-4 p-2 rounded-lg bg-slate-800 text-slate-400 hover:text-white"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            <div className="border-b border-slate-800 pb-4">
-              <h2 className="text-2xl font-bold text-white">Curriculum Vitae — Aritra Banerjee</h2>
-              <p className="text-xs text-cyan-400 font-mono mt-1">Aspiring Data Analyst | Python Dev | AI Engineer | Software Dev (Fresher)</p>
-            </div>
-
-            <div className="space-y-6 text-sm">
-              <div>
-                <h3 className="text-xs font-mono uppercase text-cyan-400 tracking-wider mb-2">Professional Summary</h3>
-                <p className="text-slate-300 leading-relaxed text-xs md:text-sm">
-                  Aspiring Data Analyst, Python Developer, AI Engineer, and Software Developer with hands-on experience in Exploratory Data Analysis, Power BI dashboards, Agentic RAG systems (LangGraph, FastAPI, Pinecone), Explainable ML (XGBoost, SHAP, Gemini API), and full-stack Python applications.
-                </p>
-              </div>
-
-              <div>
-                <h3 className="text-xs font-mono uppercase text-cyan-400 tracking-wider mb-2">Internship Experience</h3>
-                <div className="bg-slate-900/60 p-3 rounded-xl border border-slate-800">
-                  <div className="flex justify-between items-start mb-1">
-                    <h4 className="font-bold text-white">Data Analyst Intern — Exide Industries Ltd., Kolkata</h4>
-                    <span className="text-xs font-mono text-cyan-400">Corporate Internship</span>
-                  </div>
-                  <p className="text-xs text-slate-300">
-                    Conducted end-to-end EDA on 2014–2018 USA sales data (data profiling, missing-budget handling, univariate/bivariate analysis, seasonality, outlier detection, and customer segmentation) to guide Power BI executive reporting and pricing/expansion strategy.
-                  </p>
-                </div>
-              </div>
-
-              <div>
-                <h3 className="text-xs font-mono uppercase text-cyan-400 tracking-wider mb-2">Education Timeline</h3>
-                <div className="space-y-2">
-                  <div className="flex justify-between items-start bg-slate-900/60 p-3 rounded-xl border border-slate-800">
-                    <div>
-                      <h4 className="font-bold text-white">Bachelor of Technology (B.Tech) - Electronics & Computer Science Engineering</h4>
-                      <p className="text-xs text-slate-400">KIIT University, Bhubaneswar</p>
-                    </div>
-                    <div className="text-right font-mono text-xs">
-                      <span className="text-emerald-400 font-bold">CGPA: 7.5</span>
-                      <div className="text-slate-400">2022 – 2026</div>
-                    </div>
-                  </div>
-
-                  <div className="flex justify-between items-start bg-slate-900/60 p-3 rounded-xl border border-slate-800">
-                    <div>
-                      <h4 className="font-bold text-white">Class 12 (Higher Secondary - Senior Secondary)</h4>
-                      <p className="text-xs text-slate-400">DAV Public School</p>
-                    </div>
-                    <div className="text-right font-mono text-xs">
-                      <span className="text-indigo-400 font-bold">65% (PCM)</span>
-                    </div>
-                  </div>
-
-                  <div className="flex justify-between items-start bg-slate-900/60 p-3 rounded-xl border border-slate-800">
-                    <div>
-                      <h4 className="font-bold text-white">Class 10 (Secondary)</h4>
-                      <p className="text-xs text-slate-400">DAV Public School</p>
-                    </div>
-                    <div className="text-right font-mono text-xs">
-                      <span className="text-emerald-400 font-bold">80%</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <h3 className="text-xs font-mono uppercase text-cyan-400 tracking-wider mb-2">Technical Skills</h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
-                  <div className="bg-slate-900/60 p-2.5 rounded-lg border border-slate-800">
-                    <strong className="text-slate-200">Programming &amp; Backend:</strong> Python, SQL (MySQL, CTEs, Window Functions), FastAPI, Streamlit, Docker, HTML/CSS/JS
-                  </div>
-                  <div className="bg-slate-900/60 p-2.5 rounded-lg border border-slate-800">
-                    <strong className="text-slate-200">Data Analytics &amp; BI:</strong> Pandas, NumPy, EDA, Outlier Detection, Power BI, DAX, Power Query, Excel
-                  </div>
-                  <div className="bg-slate-900/60 p-2.5 rounded-lg border border-slate-800">
-                    <strong className="text-slate-200">AI Engineering &amp; RAG:</strong> LangGraph, LangChain, Pinecone, Groq, Tavily, Gemini API, Tesseract OCR
-                  </div>
-                  <div className="bg-slate-900/60 p-2.5 rounded-lg border border-slate-800">
-                    <strong className="text-slate-200">Machine Learning &amp; XAI:</strong> Scikit-Learn, XGBoost, SHAP, SMOTE, Random Forest, Predictive Modeling
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex justify-end gap-3 pt-4 border-t border-slate-800">
-              <button onClick={() => window.print()} className="btn-primary py-2 text-xs">
-                <Download className="w-3.5 h-3.5" /> Print / Save PDF
-              </button>
             </div>
           </div>
         </div>
